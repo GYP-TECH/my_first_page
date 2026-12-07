@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Me</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: lightyellow;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1, h2 { color: crimson; }
+    nav a { margin-right: 15px; }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .row .card {
+      flex: 1 1 250px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <h1>About Me</h1>
+
+  <div class="card">
+    <h2>Who I am</h2>
+    <p>I am a Human Resource Management student from Meru County, Kenya.</p>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>My goals</h2>
+      <p>Finish my degree and become a developer.</p>
+    </div>
+    <div class="card">
+      <h2>My skills</h2>
+      <p>Human resource management, communication and basic computer skills.</p>
+    </div>
+  </div>
+</body>
+</html>
