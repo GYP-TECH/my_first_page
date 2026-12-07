@@ -4,65 +4,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peter's Page</title>
   <style>
-  body {
-    font-family: Arial, sans-serif;
-    background-color: lightblue;
-    max-width: 700px;
-    margin: 40px auto;
-    padding: 0 20px;
-    line-height: 1.6;
-  }
-  h1, h2 {
-    color: navy;
-  }
-  img {
-    border-radius: 50%;
-  }
-  nav a { margin-right: 15px; }
-</style>
-img {
-  max-width: 100%;
-  height: auto;
-}
-@media (max-width: 600px) {
-  body {
-    margin: 20px auto;
-    font-size: 18px;
-  }
-  h1 {
-    font-size: 28px;
-  }
-}
+    body {
+      font-family: Arial, sans-serif;
+      background-color: lightblue;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1, h2 { color: navy; }
+    nav a { margin-right: 15px; }
+    img {
+      width: 200px;
+      max-width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .card {
+      background-color: white;
+      padding: 15px 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .row .card {
+      flex: 1 1 200px;
+      margin: 0;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid gray;
+    }
+    @media (max-width: 600px) {
+      body { margin: 20px auto; font-size: 18px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
 </head>
 <body>
   <nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="contact.html">Contact</a>
-</nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
   <h1>Peter Mwendwa Wambua</h1>
-    <img src="peter.jpg.jpg" alt="Photo of Peter" width="200">
+  <img src="peter.jpg.jpg" alt="Photo of Peter">
 
   <h2>About Me</h2>
   <p>I am a Human Resource Management student from Meru County, Kenya.</p>
 
   <h2>My Goals</h2>
-  <h3>Short term</h3>
-  <p>Finish my degree and learn web development.</p>
-  <h3>Long term</h3>
-  <p>Become a developer.</p>
-  <p><a href="https://www.linkedin.com/in/peter-mwendwa-b44824361" target="_blank">My LinkedIn</a></p>
-   <h2>My Skills</h2>
-  <ul>
-  <li>Human resource management</li>
-  <li>Communication</li>
-  <li>Basic computer skills</li>
-</ul>
- <h4>Currently learning</h4>
+  <div class="row">
+    <div class="card">
+      <h3>Short term</h3>
+      <p>Finish my degree and learn web development.</p>
+    </div>
+    <div class="card">
+      <h3>Long term</h3>
+      <p>Become a developer.</p>
+    </div>
+  </div>
+
+  <h2>My Skills</h2>
+  <div class="row">
+    <div class="card"><p>Human resource management</p></div>
+    <div class="card"><p>Communication</p></div>
+    <div class="card"><p>Basic computer skills</p></div>
+  </div>
+
+  <h2>My Projects</h2>
+  <div class="card">
+    <h3>This website</h3>
+    <p>Built with HTML and CSS and hosted free on GitHub Pages. It has three pages, a contact form, and it works on phones.</p>
+  </div>
+  <div class="card">
+    <h3>Talent Bridge HR Solutions</h3>
+    <p>A team project with fellow Human Resource Management students, presented at a university exhibition.</p>
+  </div>
+
+  <h2>Currently learning</h2>
   <ol>
     <li>HTML</li>
     <li>CSS</li>
     <li>JavaScript</li>
   </ol>
-</body> 
+
+  <h2>Find me online</h2>
+  <p>
+    <a href="https://www.linkedin.com/in/peter-mwendwa-b44824361" target="_blank">My LinkedIn</a> |
+    <a href="https://github.com/GYP-TECH" target="_blank">My GitHub</a> |
+    <a href="contact.html">Contact me</a>
+  </p>
+
+  <footer>
+    <p>© 2026 Peter Mwendwa Wambua</p>
+  </footer>
+</body>
 </html>
