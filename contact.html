@@ -37,20 +37,17 @@
       border-radius: 6px;
       cursor: pointer;
     }
+      img {
+    max-width: 100%;
+    height: auto;
+  }
+  @media (max-width: 600px) {
+    ...
+  }
+</style>
+</head>
   </style>
-  img {
-  max-width: 100%;
-  height: auto;
-}
-@media (max-width: 600px) {
-  body {
-    margin: 20px auto;
-    font-size: 18px;
-  }
-  h1 {
-    font-size: 28px;
-  }
-}
+  
 </head>
 <body>
   <nav>
@@ -62,7 +59,7 @@
   <h1>Contact Me</h1>
 
   <div class="card">
-    <form action="mailto:YOUR-EMAIL@gmail.com" method="post" enctype="text/plain">
+    <form id="contactForm" novalidate action="mailto:petermwendwae@gmail.com" method="post" enctype="text/plain">
       <label for="name">Your Name</label>
       <input type="text" id="name" name="name" required>
 
@@ -71,9 +68,33 @@
 
       <label for="message">Message</label>
       <textarea id="message" name="message" rows="5" required></textarea>
+      <p id="formError" style="color: crimson;"></p>
 
       <button type="submit">Send</button>
     </form>
   </div>
+  <script>
+  var form = document.getElementById("contactForm");
+  var errorBox = document.getElementById("formError");
+
+  form.addEventListener("submit", function (event) {
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var message = document.getElementById("message").value.trim();
+
+    if (name === "") {
+      errorBox.innerText = "Please enter your name.";
+      event.preventDefault();
+    } else if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+      errorBox.innerText = "Please enter a valid email address.";
+      event.preventDefault();
+    } else if (message.length < 10) {
+      errorBox.innerText = "Your message should be at least 10 characters.";
+      event.preventDefault();
+    } else {
+      errorBox.innerText = "";
+    }
+  });
+</script>
 </body>
 </html>
