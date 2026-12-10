@@ -44,6 +44,19 @@
   @media (max-width: 600px) {
     ...
   }
+  body.dark {
+  background-color: #1a1a2e;
+  color: white;
+}
+body.dark h1, body.dark h2 {
+  color: lightblue;
+}
+body.dark a {
+  color: lightblue;
+}
+body.dark .card {
+  background-color: #2a2a40;
+}
 </style>
 </head>
   </style>
@@ -95,6 +108,11 @@
       errorBox.innerText = "";
     }
   });
+</script>
+<script>
+  if (localStorage.getItem("mode") === "dark") {
+    document.body.classList.add("dark");
+  }
 </script>
 </body>
 </html>
