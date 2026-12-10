@@ -57,6 +57,9 @@
   </nav>
 
   <h1>Peter Mwendwa Wambua</h1>
+  <p id="greeting"></p>
+<button onclick="sayHello()">Click me</button>
+<p id="message"></p>
   <img src="peter.jpg.jpg" alt="Photo of Peter">
 
   <h2>About Me</h2>
@@ -108,5 +111,21 @@
   <footer>
     <p>© 2026 Peter Mwendwa Wambua</p>
   </footer>
+  <script>
+  var hour = new Date().getHours();
+  var text = "Good evening";
+
+  if (hour < 12) {
+    text = "Good morning";
+  } else if (hour < 18) {
+    text = "Good afternoon";
+  }
+
+  document.getElementById("greeting").innerText = text + ", and welcome to my website!";
+
+  function sayHello() {
+    document.getElementById("message").innerText = "Thanks for visiting my site!";
+  }
+</script>
 </body>
 </html>
