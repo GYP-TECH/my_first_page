@@ -47,6 +47,19 @@
       body { margin: 20px auto; font-size: 18px; }
       h1 { font-size: 28px; }
     }
+    body.dark {
+  background-color: #1a1a2e;
+  color: white;
+}
+body.dark h1, body.dark h2 {
+  color: lightblue;
+}
+body.dark a {
+  color: lightblue;
+}
+body.dark .card {
+  background-color: #2a2a40;
+}
   </style>
 </head>
 <body>
@@ -60,6 +73,7 @@
   <p id="greeting"></p>
 <button onclick="sayHello()">Click me</button>
 <p id="message"></p>
+<button onclick="toggleMode()">Day / Night</button>
   <img src="peter.jpg.jpg" alt="Photo of Peter">
 
   <h2>About Me</h2>
@@ -126,6 +140,9 @@
   function sayHello() {
     document.getElementById("message").innerText = "Thanks for visiting my site!";
   }
+  function toggleMode() {
+  document.body.classList.toggle("dark");
+}
 </script>
 </body>
 </html>
