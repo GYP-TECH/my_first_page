@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: lightblue;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    h1, h2 { color: navy; }
+    nav a { margin-right: 15px; }
+    .card {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: navy;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #result { font-weight: bold; margin-top: 15px; }
+    body.dark { background-color: #1a1a2e; color: white; }
+    body.dark h1, body.dark h2 { color: lightblue; }
+    body.dark a { color: lightblue; }
+    body.dark .card { background-color: #2a2a40; }
+    @media (max-width: 600px) {
+      body { margin: 20px auto; font-size: 18px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <h1>Leave Calculator</h1>
+
+  <div class="card">
+    <label for="startDate">First day of leave</label>
+    <input type="date" id="startDate">
+
+    <label for="endDate">Last day of leave</label>
+    <input type="date" id="endDate">
+
+    <button onclick="calculateLeave()">Calculate</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function calculateLeave() {
+      var start = new Date(document.getElementById("startDate").value + "T00:00:00");
+      var end = new Date(document.getElementById("endDate").value + "T00:00:00");
+      var result = document.getElementById("result");
+
+      if (isNaN(start) || isNaN(end)) {
+        result.innerText = "Please choose both dates.";
+        return;
+      }
+      if (end < start) {
+        result.innerText = "The last day must not be before the first day.";
+        return;
+      }
+
+      var total = 0;
+      var working = 0;
+      var day = new Date(start);
+
+      while (day <= end) {
+        total = total + 1;
+        var dayNumber = day.getDay();
+        if (dayNumber !== 0 && dayNumber !== 6) {
+          working = working + 1;
+        }
+        day.setDate(day.getDate() + 1);
+      }
+
+      result.innerText = "Total days: " + total + ". Working days (Monday to Friday): " + working + ".";
+    }
+
+    if (localStorage.getItem("mode") === "dark") {
+      document.body.classList.add("dark");
+    }
+  </script>
+</body>
+</html>
